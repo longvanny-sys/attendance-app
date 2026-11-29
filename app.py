@@ -4,6 +4,10 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="បញ្ជីវត្តមានសរុបប្រចាំឆ្នាំ២០២៦", layout="wide")
+import streamlit as st
+
+# បង្ហាញ Logo (ប្តូរ "C:\Windows\System32\cmd.exe" ទៅជាឈ្មោះឯកសាររូបភាព ឬ Link រូបភាពរបស់អ្នក)
+st.image("logo.png", width=200)  # កែលេខ 100 ដើម្បីពង្រីក ឬបង្រួមទំហំ Logo
 
 st.markdown(
     """
@@ -16,10 +20,11 @@ st.markdown(
         font-weight: normal;    /* អក្សរមូលគួរប្រើ normal កុំឱ្យវាដិតជ្រុលឬបែកទ្រង់ទ្រាយ */
         line-height: 1.5;       /* បង្កើនគម្លាតបន្តិចដើម្បីកុំឱ្យដាច់ស្រៈលើឬជើងអក្សរ */
         margin-bottom: 0.75rem;
-        color: #111827;
+        color: #032d87;
     }
     </style>
-    <div class="main-title">ទិន្នន័យការប្រើប្រាស់ ច្បាប់ឈប់សម្រាក របស់ថ្នាក់ដឹកនាំ មន្ត្រី និងបុគ្គលិក នៃសាខា ប.ស.ស. ខេត្តពោធិ៍សាត់</div>
+    <div class="main-title">សាខា ប.ស.ស. ខេត្តពោធិ៍សាត់</div>
+    <div class="main-title">ទិន្នន័យការប្រើប្រាស់ ច្បាប់ឈប់សម្រាក</div>
     """,
     unsafe_allow_html=True,
 )
