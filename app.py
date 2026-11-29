@@ -31,6 +31,54 @@ csv_url = (
 )
 
 # កំណត់ index ជួរឈរ (ចាប់ផ្តើមពី 0) សម្រាប់ "បានប្រើ" នៅខាងលើនៃ Card
+st.markdown(
+    """
+    <style>
+    .leave-badge-blue {
+        color: #0b57d0;
+        background-color: #e8f0fe;   /* ផ្ទៃខៀវស្រាល highlight */
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-weight: 700;
+        display: inline-block;
+        margin-bottom: 4px;
+    }
+    .leave-text-blue {
+        color: #0b57d0;               /* អក្សរពណ៌ខៀវ ដោយគ្មានផ្ទៃ */
+        font-weight: 700;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+# ឧទាហរណ៍បង្ហាញក្នុង column / card ទាំង ៣
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    st.markdown(
+        '<div class="leave-badge-blue">ច្បាប់ប្រចាំឆ្នាំ (P)</div>',
+        unsafe_allow_html=True,
+    )
+    st.write("បានប្រើ៖ ច្បាប់ប្រចាំឆ្នាំ ពេល")
+    st.write("នៅសល់៖ -")
+
+with col2:
+    st.markdown(
+        '<div class="leave-badge-blue">ច្បាប់រយៈពេលខ្លី (S)</div>',
+        unsafe_allow_html=True,
+    )
+    st.write("បានប្រើ៖ ច្បាប់រយៈពេលខ្លី ពេល")
+    st.write("នៅសល់៖ -")
+
+with col3:
+    st.markdown(
+        '<div class="leave-badge-blue">ច្បាប់ឈឺ (SL)</div>',
+        unsafe_allow_html=True,
+    )
+    st.write("បានប្រើ៖ ច្បាប់ឈឺ ពេល")
+    st.write("នៅសល់៖ -")
+
 QUOTA_COLS = {
     "P": 5,
     "S": 7,
