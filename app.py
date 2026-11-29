@@ -707,7 +707,7 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
       flex: 1 1 140px;
     }}
     .emp-stat-label {{
-      font-size: 12px;
+      font-size: 16px;
       color: #64748b;
       margin-bottom: 4px;
     }}
