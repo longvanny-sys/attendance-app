@@ -207,7 +207,7 @@ def format_count_val(val: float) -> str:
     """បំប្លែងចំនួនរាប់ (ចំនួនគត់ ឬ ទសភាគ) ទៅជាលេខខ្មែរ"""
     if abs(val - round(val)) < 1e-9:
         return to_khmer_num(str(int(round(val))))
-    formatted = f"{val:.2f}".rstrip("0").rstrip(".")
+    formatted = f"{val:.2f}".rstrip("00").rstrip(".")
     return to_khmer_num(formatted)
 
 
