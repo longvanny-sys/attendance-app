@@ -5,6 +5,22 @@ import streamlit as st
 
 st.set_page_config(page_title="បញ្ជីវត្តមានសរុបប្រចាំឆ្នាំ២០២៦", layout="wide")
 
+st.markdown(
+    """
+    <style>
+    .main-title {
+        font-size: 1.5rem;      /* ប្ដូរលេខនេះបានតាមចិត្ត ឧទាហរណ៍ 1.3rem ឬ 1.6rem */
+        font-weight: 700;
+        line-height: 1.35;
+        margin-bottom: 0.75rem;
+        color: #111827;
+    }
+    </style>
+    <div class="main-title">ទិន្នន័យការប្រើប្រាស់ ច្បាប់ឈប់សម្រាក</div>
+    """,
+    unsafe_allow_html=True,
+)
+
 st.title("ទិន្នន័យការប្រើប្រាស់ច្បាប់ឈប់សម្រាក")
 
 SPREADSHEET_ID = "1a_JSto3zLs_LGue6SfJyukmdPaw18XQ9eoWY4VeH_nE"
