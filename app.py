@@ -41,7 +41,7 @@ st.markdown(
         padding: 0 8px;
     }}
     .main-title {{
-        font-family: 'Khmer OS Muol Light', 'Moul', serif;
+        font-family: 'AKbalthom Moul 4', 'Moul', serif;
         font-size: 1.45rem;
         font-weight: normal;
         line-height: 1.65;
@@ -66,7 +66,38 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+st.markdown(
+    """
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Chenla&display=swap');
 
+    .sub-heading-wrap {
+        text-align: center;
+        margin-top: 6px;
+        margin-bottom: 6px;
+        padding: 0 8px;
+    }
+    .chenla-regular {
+        font-family: "Kh Baphnom_Limon S1", system-ui;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 1.35rem;
+        line-height: 1.6;
+        color: #058205;
+    }
+    @media (max-width: 640px) {
+        .chenla-regular {
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+    }
+    </style>
+    <div class="sub-heading-wrap">
+        <span class="chenla-regular">តារាងបញ្ជីវត្តមានប្រចាំខែ</span>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 SPREADSHEET_ID = "1a_JSto3zLs_LGue6SfJyukmdPaw18XQ9eoWY4VeH_nE"
 SUMMARY_GID = "2089000004"
