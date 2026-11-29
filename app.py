@@ -8,20 +8,21 @@ st.set_page_config(page_title="បញ្ជីវត្តមានសរុប�
 st.markdown(
     """
     <style>
+    @import url('https://fonts.googleapis.com/css2?family=Moul&display=swap');
+
     .main-title {
+        font-family: 'Khmer OS Muol Light', 'Moul', serif;
         font-size: 1.5rem;      /* ប្ដូរលេខនេះបានតាមចិត្ត ឧទាហរណ៍ 1.3rem ឬ 1.6rem */
-        font-weight: 700;
-        line-height: 1.35;
+        font-weight: normal;    /* អក្សរមូលគួរប្រើ normal កុំឱ្យវាដិតជ្រុលឬបែកទ្រង់ទ្រាយ */
+        line-height: 1.5;       /* បង្កើនគម្លាតបន្តិចដើម្បីកុំឱ្យដាច់ស្រៈលើឬជើងអក្សរ */
         margin-bottom: 0.75rem;
         color: #111827;
     }
     </style>
-    <div class="main-title">ទិន្នន័យការប្រើប្រាស់ ច្បាប់ឈប់សម្រាក</div>
+    <div class="main-title">ទិន្នន័យការប្រើប្រាស់ ច្បាប់ឈប់សម្រាក របស់ថ្នាក់ដឹកនាំ មន្ត្រី និងបុគ្គលិក នៃសាខា ប.ស.ស. ខេត្តពោធិ៍សាត់</div>
     """,
     unsafe_allow_html=True,
 )
-
-st.title("ទិន្នន័យការប្រើប្រាស់ច្បាប់ឈប់សម្រាក")
 
 SPREADSHEET_ID = "1a_JSto3zLs_LGue6SfJyukmdPaw18XQ9eoWY4VeH_nE"
 SUMMARY_GID = "2089000004"
@@ -31,53 +32,6 @@ csv_url = (
 )
 
 # កំណត់ index ជួរឈរ (ចាប់ផ្តើមពី 0) សម្រាប់ "បានប្រើ" នៅខាងលើនៃ Card
-st.markdown(
-    """
-    <style>
-    .leave-badge-blue {
-        color: #0b57d0;
-        background-color: #e8f0fe;   /* ផ្ទៃខៀវស្រាល highlight */
-        padding: 2px 6px;
-        border-radius: 6px;
-        font-weight: 700;
-        display: inline-block;
-        margin-bottom: 4px;
-    }
-    .leave-text-blue {
-        color: #0b57d0;               /* អក្សរពណ៌ខៀវ ដោយគ្មានផ្ទៃ */
-        font-weight: 700;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
-# ឧទាហរណ៍បង្ហាញក្នុង column / card ទាំង ៣
-col1, col2, col3 = st.columns(3)
-
-with col1:
-    st.markdown(
-        '<div class="leave-badge-blue">ច្បាប់ប្រចាំឆ្នាំ (P)</div>',
-        unsafe_allow_html=True,
-    )
-    st.write("បានប្រើ៖ ច្បាប់ប្រចាំឆ្នាំ ពេល")
-    st.write("នៅសល់៖ -")
-
-with col2:
-    st.markdown(
-        '<div class="leave-badge-blue">ច្បាប់រយៈពេលខ្លី (S)</div>',
-        unsafe_allow_html=True,
-    )
-    st.write("បានប្រើ៖ ច្បាប់រយៈពេលខ្លី ពេល")
-    st.write("នៅសល់៖ -")
-
-with col3:
-    st.markdown(
-        '<div class="leave-badge-blue">ច្បាប់ឈឺ (SL)</div>',
-        unsafe_allow_html=True,
-    )
-    st.write("បានប្រើ៖ ច្បាប់ឈឺ ពេល")
-    st.write("នៅសល់៖ -")
 
 QUOTA_COLS = {
     "P": 5,
