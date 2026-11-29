@@ -7,7 +7,7 @@ st.set_page_config(page_title="បញ្ជីវត្តមានសរុប�
 import streamlit as st
 
 # បង្ហាញ Logo (ប្តូរ "https://github.com/longvanny-sys/attendance-app/blob/main/logo.png" ទៅជាឈ្មោះឯកសាររូបភាព ឬ Link រូបភាពរបស់អ្នក)
-st.image("https://github.com/longvanny-sys/attendance-app/blob/main/logo.png", width=200)  # កែលេខ 100 ដើម្បីពង្រីក ឬបង្រួមទំហំ Logo
+st.image("logo.png", width=200)  # កែលេខ 100 ដើម្បីពង្រីក ឬបង្រួមទំហំ Logo
 
 st.markdown(
     """
