@@ -59,8 +59,8 @@ st.markdown(
     <div class="header-center-wrap">
         {logo_img_html}
         <div class="main-title">
-            បេឡាជាតិសន្តិសុខសង្គម<br>
-            សាខា ប.ស.ស. ខេត្តពោធិ៍សាត់
+            សាខា ប.ស.ស. ខេត្តពោធិ៍សាត់<br>
+            ទិន្នន័យការប្រើប្រាស់ ច្បាប់ឈប់សម្រាក
         </div>
     </div>
     """,
@@ -70,7 +70,6 @@ st.markdown(
     """
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Chenla&display=swap');
-
     .sub-heading-wrap {
         text-align: center;
         margin-top: 6px;
@@ -684,12 +683,12 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
       color: #0f172a;
     }}
     .emp-card-title {{
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
       margin-bottom: 6px;
     }}
     .emp-card-sub {{
-      font-size: 15px;
+      font-size: 14px;
       color: #334155;
       margin-bottom: 10px;
     }}
@@ -699,75 +698,124 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
       gap: 10px;
     }}
     .emp-stat-box {{
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
       border-radius: 8px;
-      padding: 8px 12px;
+      padding: 10px 12px;
       min-width: 155px;
       flex: 1 1 140px;
     }}
-    .emp-stat-label {{
-      font-size: 14px;
-      color: #06080a;
-      margin-bottom: 4px;
+
+    /* Shading & Text Color សម្រាប់ប្រអប់ទី ១: ច្បាប់ប្រចាំឆ្នាំ (P) */
+ /* ផ្ទៃប្រអប់ធម្មតា (មិនដាក់ពណ៌ផ្ទៃប្រអប់ទាំងមូលទេ) */
+    .emp-stat-box {{
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      min-width: 155px;
+      flex: 1 1 140px;
     }}
-    .emp-stat-val {{
-      font-size: 13px;
+
+    /* ទំហំអក្សរទូទៅ */
+    .emp-stat-label {{
+      font-size: 14.5px;
       font-weight: 700;
-      color: #1d4ed8;
+      margin-bottom: 6px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      display: inline-block;
+    }}
+    .emp-stat-val,
+    .emp-stat-rem {{
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
     }}
     .emp-stat-rem {{
-      font-size: 13px;
-      font-weight: 700;
-      color: #0f766e;
       margin-top: 4px;
     }}
-    @media (max-width: 640px) {{
-      .emp-card {{
-        padding: 11px 12px;
-        margin: 8px 0 10px 0;
-      }}
-      .emp-card-title {{
-        font-size: 14px;
-      }}
-      .emp-card-sub {{
-        font-size: 12px;
-      }}
-      .emp-stat-box {{
-        padding: 6px 9px;
-        min-width: 0;
-        flex: 1 1 calc(33.33% - 8px);
-      }}
-      .emp-stat-label {{
-        font-size: 10px;
-      }}
-      .emp-stat-val {{
-        font-size: 10.5px;
-      }}
-      .emp-stat-rem {{
-        font-size: 10.5px;
-      }}
+
+    /* ពណ៌ Highlight / Shading តែត្រឹមឈ្មោះ «ច្បាប់...» */
+    .emp-box-p .emp-stat-label {{
+      background-color: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }}
+    .emp-box-s .emp-stat-label {{
+      background-color: #fef9c3;
+      color: #713f12;
+      border: 1px solid #fde047;
+    }}
+    .emp-box-sl .emp-stat-label {{
+      background-color: #ffedd5;
+      color: #7c2d12;
+      border: 1px solid #fdba74;
+    }}
+
+    /* Shading & Text Color សម្រាប់ប្រអប់ទី ៣: ច្បាប់ឈឺ (SL) */
+    .emp-stat-box {{
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      min-width: 155px;
+      flex: 1 1 140px;
+    }}
+
+    /* ទំហំអក្សរទូទៅ */
+    .emp-stat-label {{
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      display: inline-block;
+    }}
+    .emp-stat-val,
+    .emp-stat-rem {{
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+    }}
+    .emp-stat-rem {{
+      margin-top: 4px;
+    }}
+
+    /* ពណ៌ Highlight / Shading តែត្រឹមឈ្មោះ «ច្បាប់...» */
+    .emp-box-p .emp-stat-label {{
+      background-color: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }}
+    .emp-box-s .emp-stat-label {{
+      background-color: #fef9c3;
+      color: #713f12;
+      border: 1px solid #fde047;
+    }}
+    .emp-box-sl .emp-stat-label {{
+      background-color: #ffedd5;
+      color: #7c2d12;
+      border: 1px solid #fdba74;
     }}
     </style>
     <div class="emp-card">
-    <div class="emp-card-title">ឈ្មោះ៖ {emp_name} ({emp_gender}) — អត្តលេខ៖ {emp_id}</div>
+    <div class="emp-card-title">ឈ្មោះ {emp_name} ({emp_gender}) — ល.រ ៖ {emp_id}</div>
     <div class="emp-card-sub">តួនាទី៖ {emp_role}</div>
     <div class="emp-card-stats">
-    <div class="emp-stat-box">
-    <div class="emp-stat-label">ច្បាប់ប្រចាំឆ្នាំ (P)</div>
-    <div class="emp-stat-val">បានប្រើ៖ {leave_p}</div>
-    <div class="emp-stat-rem">នៅសល់៖ {rem_p}</div>
-    </div>
-    <div class="emp-stat-box">
-    <div class="emp-stat-label">ច្បាប់រយៈពេលខ្លី (S)</div>
-    <div class="emp-stat-val">បានប្រើ៖ {leave_s}</div>
-    <div class="emp-stat-rem">នៅសល់៖ {rem_s}</div>
-    </div>
-    <div class="emp-stat-box">
-    <div class="emp-stat-label">ច្បាប់ឈឺ (SL)</div>
-    <div class="emp-stat-val">បានប្រើ៖ {leave_sl}</div>
-    <div class="emp-stat-rem">នៅសល់៖ {rem_sl}</div>
-    </div>
+      <div class="emp-stat-box emp-box-p">
+        <div class="emp-stat-label">ច្បាប់ប្រចាំឆ្នាំ (P)</div>
+        <div class="emp-stat-val">បានប្រើ៖ {leave_p}</div>
+        <div class="emp-stat-rem">នៅសល់៖ {rem_p}</div>
+      </div>
+      <div class="emp-stat-box emp-box-s">
+        <div class="emp-stat-label">ច្បាប់រយៈពេលខ្លី (S)</div>
+        <div class="emp-stat-val">បានប្រើ៖ {leave_s}</div>
+        <div class="emp-stat-rem">នៅសល់៖ {rem_s}</div>
+      </div>
+      <div class="emp-stat-box emp-box-sl">
+        <div class="emp-stat-label">ច្បាប់ឈឺ (SL)</div>
+        <div class="emp-stat-val">បានប្រើ៖ {leave_sl}</div>
+        <div class="emp-stat-rem">នៅសល់៖ {rem_sl}</div>
+      </div>
     </div>
     </div>
     """).strip()
