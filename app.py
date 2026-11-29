@@ -59,8 +59,8 @@ st.markdown(
     <div class="header-center-wrap">
         {logo_img_html}
         <div class="main-title">
-            សាខា ប.ស.ស. ខេត្តពោធិ៍សាត់<br>
-            ទិន្នន័យការប្រើប្រាស់ ច្បាប់ឈប់សម្រាក
+            បេឡាជាតិសន្តិសុខសង្គម<br>
+            សាខា ប.ស.ស. ខេត្តពោធិ៍សាត់
         </div>
     </div>
     """,
@@ -93,7 +93,7 @@ st.markdown(
     }
     </style>
     <div class="sub-heading-wrap">
-        <span class="chenla-regular">តារាងបញ្ជីវត្តមានប្រចាំខែ</span>
+        <span class="chenla-regular">ទិន្នន័យការប្រើប្រាស់ ច្បាប់ឈប់សម្រាក</span>
     </div>
     """,
     unsafe_allow_html=True,
