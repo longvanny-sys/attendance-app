@@ -689,7 +689,7 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
       margin-bottom: 6px;
     }}
     .emp-card-sub {{
-      font-size: 13.5px;
+      font-size: 16px;
       color: #334155;
       margin-bottom: 10px;
     }}
