@@ -219,7 +219,7 @@ def format_pel_value(raw_val, default_zero: bool = True) -> str:
     if s == "" or s.lower() in ("nan", "none"):
         return "០០ ពេល" if default_zero else "-"
     if s in ("-", "–", "—"):
-        return "-"
+        return "០០ ពេល"
 
     s_ascii = s.translate(ARABIC_DIGITS)
     try:
