@@ -1,47 +1,68 @@
+import base64
 import re
 import textwrap
 import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="បញ្ជីវត្តមានសរុបប្រចាំឆ្នាំ២០២៦", layout="wide")
-import streamlit as st
 
-# បង្ហាញ Logo (ប្តូរ "C:\Windows\System32\cmd.exe" ទៅជាឈ្មោះឯកសាររូបភាព ឬ Link រូបភាពរបស់អ្នក)
-st.image("logo.png", width=200)  # កែលេខ 100 ដើម្បីពង្រីក ឬបង្រួមទំហំ Logo
+
+def get_base64_image(image_path: str):
+    """អានឯកសាររូបភាព Logo ហើយបម្លែងជា Base64"""
+    try:
+        with open(image_path, "rb") as img_file:
+            return base64.b64encode(img_file.read()).decode("utf-8")
+    except FileNotFoundError:
+        return None
+
+
+# ប្តូរ "logo.png" ទៅជាឈ្មោះឯកសារ Logo របស់អ្នក (ឧទាហរណ៍ "nssf_logo.png")
+logo_base64 = get_base64_image("logo.png")
+
+if logo_base64 is None:
+    st.warning("រកមិនឃើញឯកសារ 'logo.png' ទេ។ សូមពិនិត្យថាឯកសារនៅក្នុង Folder តែមួយជាមួយកូដ Python។")
+    logo_img_html = ""
+else:
+    logo_img_html = (
+        f'<img src="data:image/png;base64,{logo_base64}" '
+        f'style="width: 120px; max-width: 40vw; height: auto; display: block; margin: 0 auto 10px auto;">'
+    )
+
+# បង្ហាញ Logo និងចំណងជើងទាំងពីរជួរឱ្យចំកណ្តាលស្មើគ្នា
 st.markdown(
-    """
+    f"""
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Moul&display=swap');
 
-    .main-title {
+    .header-center-wrap {{
+        text-align: center;
+        margin-top: 6px;
+        margin-bottom: 16px;
+        padding: 0 8px;
+    }}
+    .main-title {{
         font-family: 'Khmer OS Muol Light', 'Moul', serif;
-        font-size: 1.5rem;      /* ប្ដូរលេខនេះបានតាមចិត្ត ឧទាហរណ៍ 1.3rem ឬ 1.6rem */
-        font-weight: normal;    /* អក្សរមូលគួរប្រើ normal កុំឱ្យវាដិតជ្រុលឬបែកទ្រង់ទ្រាយ */
-        line-height: 1.5;       /* បង្កើនគម្លាតបន្តិចដើម្បីកុំឱ្យដាច់ស្រៈលើឬជើងអក្សរ */
-        margin-bottom: 0.75rem;
+        font-size: 1.45rem;
+        font-weight: normal;
+        line-height: 1.65;
+        margin: 0 auto;
         color: #032d87;
-    }
+        max-width: 760px;
+    }}
+    @media (max-width: 640px) {{
+        .main-title {{
+            font-size: 1.15rem;
+            line-height: 1.6;
+        }}
+    }}
     </style>
-    <div class="main-title">សាខា ប.ស.ស. ខេត្តពោធិ៍សាត់</div>
-    """,
-    unsafe_allow_html=True,
-)
-
-st.markdown(
-    """
-    <style>
-    @import url('https://fonts.googleapis.com/css2?family=Moul&display=swap');
-
-    .main-title {
-        font-family: 'Khmer​ Mool1', 'Moul', serif;
-        font-size: 1.5rem;      /* ប្ដូរលេខនេះបានតាមចិត្ត ឧទាហរណ៍ 1.3rem ឬ 1.6rem */
-        font-weight: normal;    /* អក្សរមូលគួរប្រើ normal កុំឱ្យវាដិតជ្រុលឬបែកទ្រង់ទ្រាយ */
-        line-height: 1.5;       /* បង្កើនគម្លាតបន្តិចដើម្បីកុំឱ្យដាច់ស្រៈលើឬជើងអក្សរ */
-        margin-bottom: 0.75rem;
-        color: #032d87;
-    }
-    </style>
-    <div class="main-title">ទិន្នន័យការប្រើប្រាស់ ច្បាប់ឈប់សម្រាក</div>
+    <div class="header-center-wrap">
+        {logo_img_html}
+        <div class="main-title">
+            សាខា ប.ស.ស. ខេត្តពោធិ៍សាត់<br>
+            ទិន្នន័យការប្រើប្រាស់ ច្បាប់ឈប់សម្រាក
+        </div>
+    </div>
     """,
     unsafe_allow_html=True,
 )
