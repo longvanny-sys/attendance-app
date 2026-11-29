@@ -207,19 +207,19 @@ def format_count_val(val: float) -> str:
     """បំប្លែងចំនួនរាប់ (ចំនួនគត់ ឬ ទសភាគ) ទៅជាលេខខ្មែរ"""
     if abs(val - round(val)) < 1e-9:
         return to_khmer_num(str(int(round(val))))
-    formatted = f"{val:.2f}".rstrip("00").rstrip(".")
+    formatted = f"{val:.2f}".rstrip("0").rstrip(".")
     return to_khmer_num(formatted)
 
 
 def format_pel_value(raw_val, default_zero: bool = True) -> str:
-    """បំប្លែងតម្លៃទៅជាទម្រង់លេខខ្មែរ + ពេល (ដូចជា ១៨ ពេល ឬ ០០ ពេល)"""
+    """បំប្លែងតម្លៃទៅជាទម្រង់លេខខ្មែរ + ពេល (ដូចជា ១៨ ពេល ឬ ០ ពេល)"""
     if pd.isna(raw_val):
-        return "០០ ពេល" if default_zero else "-"
+        return "០ ពេល" if default_zero else "-"
     s = strip_invisible(raw_val).strip()
     if s == "" or s.lower() in ("nan", "none"):
-        return "០០ ពេល" if default_zero else "-"
+        return "០ ពេល" if default_zero else "-"
     if s in ("-", "–", "—"):
-        return "០០ ពេល"
+        return "០ ពេល"
 
     s_ascii = s.translate(ARABIC_DIGITS)
     try:
