@@ -78,7 +78,7 @@ st.markdown(
         padding: 0 8px;
     }
     .chenla-regular {
-        font-family: "Kh Baphnom_Limon S1", system-ui;
+        font-family: "AKbalthom Khmer Krom", system-ui;
         font-weight: 400;
         font-style: normal;
         font-size: 1.35rem;
