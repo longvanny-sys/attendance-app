@@ -59,8 +59,8 @@ st.markdown(
     <div class="header-center-wrap">
         {logo_img_html}
         <div class="main-title">
-            បេឡាជាតិសន្តិសុខសង្គម<br>
-            សាខា ប.ស.ស. ខេត្តពោធិ៍សាត់
+            សាខា ប.ស.ស. ខេត្តពោធិ៍សាត់<br>
+            ទិន្នន័យការប្រើប្រាស់ ច្បាប់ឈប់សម្រាក
         </div>
     </div>
     """,
@@ -212,14 +212,14 @@ def format_count_val(val: float) -> str:
 
 
 def format_pel_value(raw_val, default_zero: bool = True) -> str:
-    """បំប្លែងតម្លៃទៅជាទម្រង់លេខខ្មែរ + ពេល (ដូចជា ១៨ ពេល ឬ ០ ពេល)"""
+    """បំប្លែងតម្លៃទៅជាទម្រង់លេខខ្មែរ + ពេល (ដូចជា ១៨ ពេល ឬ ០០ ពេល)"""
     if pd.isna(raw_val):
-        return "០ ពេល" if default_zero else "-"
+        return "០០ ពេល" if default_zero else "-"
     s = strip_invisible(raw_val).strip()
     if s == "" or s.lower() in ("nan", "none"):
-        return "០ ពេល" if default_zero else "-"
+        return "០០ ពេល" if default_zero else "-"
     if s in ("-", "–", "—"):
-        return "០ ពេល"
+        return "-"
 
     s_ascii = s.translate(ARABIC_DIGITS)
     try:
@@ -673,18 +673,18 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
     card_html = textwrap.dedent(f"""
     <style>
     .emp-card {{
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin: 10px 0 14px 0;
+      border: 1px solid #0215e0;
+      border-radius: 3px;
+      padding: 3px 3px;
+      margin: 6px 0 6px 0;
       background-color: #f8fafc;
-      max-width: 550px;
+      max-width: 600px;
       font-family: "Khmer OS Battambang", "Noto Sans Khmer", Arial, sans-serif;
       color: #0f172a;
     }}
     .emp-card-title {{
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 300;
       margin-bottom: 3px;
     }}
     .emp-card-sub {{
@@ -698,8 +698,8 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
       gap: 10px;
     }}
     .emp-stat-box {{
-      border-radius: 8px;
-      padding: 10px 12px;
+      border-radius: 4px;
+      padding: 3px 3px;
       min-width: 155px;
       flex: 1 1 140px;
     }}
@@ -710,19 +710,21 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
       background: #ffffff;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 10px 12px;
-      min-width: 155px;
+      padding: 3px 5px;
+      min-width: 130px;
       flex: 1 1 140px;
     }}
 
     /* ទំហំអក្សរទូទៅ */
     .emp-stat-label {{
-      font-size: 14.5px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      padding: 3px 7px;
-      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 4px;
+      padding: 3px 3px;
+      border-radius: 3px;
       display: inline-block;
+      width: 160px;
+      height: 30px;
     }}
     .emp-stat-val,
     .emp-stat-rem {{
@@ -756,24 +758,24 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
       background: #ffffff;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 4px 4px;
       min-width: 155px;
       flex: 1 1 140px;
     }}
 
     /* ទំហំអក្សរទូទៅ */
     .emp-stat-label {{
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
-      margin-bottom: 6px;
-      padding: 3px 7px;
-      border-radius: 5px;
+      margin-bottom: 4px;
+      padding: 3px 3px;
+      border-radius: 3px;
       display: inline-block;
     }}
     .emp-stat-val,
     .emp-stat-rem {{
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 550;
       color: #1e293b;
     }}
     .emp-stat-rem {{
