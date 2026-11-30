@@ -683,9 +683,9 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
       color: #0f172a;
     }}
     .emp-card-title {{
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 3px;
     }}
     .emp-card-sub {{
       font-size: 14px;
