@@ -593,7 +593,7 @@ def render_monthly_breakdown_table(monthly_records: list, totals: dict, debug_ro
       table.mb-table th.mb-th-p,
       table.mb-table th.mb-th-s,
       table.mb-table th.mb-th-sl {{
-        font-size: 9.5px;
+        font-size: 10px;
         padding: 3px 2px;
       }}
       td.mb-num {{
@@ -760,7 +760,7 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
       border-radius: 6px;
       padding: 3px 3px;
       min-width: 110px;
-      flex: 1 1 120px;
+      flex: 1 1 1400px;
     }}
 
     /* ទំហំអក្សរទូទៅ */
