@@ -673,14 +673,14 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
     card_html = textwrap.dedent(f"""
     <style>
     .emp-card {{
-      border: 1px solid #0215e0;
+      border: 1px solid #03089c;
       border-radius: 3px;
       padding: 3px 3px;
       margin: 3px 0 3px 0;
-      background-color: #f8fafc;
+      background-color: #f7f5f5;
       max-width: 460px;
       font-family: "Khmer OS Battambang", "Noto Sans Khmer", Arial, sans-serif;
-      color: #0f172a;
+      color: #1106d4;
     }}
     .emp-card-title {{
       font-size: 12px;
@@ -690,12 +690,12 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
     .emp-card-sub {{
       font-size: 12px;
       color: #334155;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }}
     .emp-card-stats {{
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 2px;
     }}
     .emp-stat-box {{
       border-radius: 4px;
@@ -708,7 +708,7 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
  /* ផ្ទៃប្រអប់ធម្មតា (មិនដាក់ពណ៌ផ្ទៃប្រអប់ទាំងមូលទេ) */
     .emp-stat-box {{
       background: #ffffff;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #0377fc;
       border-radius: 8px;
       padding: 3px 5px;
       min-width: 130px;
@@ -730,7 +730,7 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
     .emp-stat-rem {{
       font-size: 12px;
       font-weight: 600;
-      color: #1e293b;
+      color: #0377fc;
     }}
     .emp-stat-rem {{
       margin-top: 4px;
