@@ -760,7 +760,7 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
       border-radius: 6px;
       padding: 3px 3px;
       min-width: 110px;
-      flex: 1 1 140px;
+      flex: 1 1 120px;
     }}
 
     /* ទំហំអក្សរទូទៅ */
