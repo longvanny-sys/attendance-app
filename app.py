@@ -676,19 +676,19 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
       border: 1px solid #0215e0;
       border-radius: 3px;
       padding: 3px 3px;
-      margin: 6px 0 6px 0;
+      margin: 3px 0 3px 0;
       background-color: #f8fafc;
-      max-width: 500px;
+      max-width: 460px;
       font-family: "Khmer OS Battambang", "Noto Sans Khmer", Arial, sans-serif;
       color: #0f172a;
     }}
     .emp-card-title {{
-      font-size: 14px;
+      font-size: 12px;
       font-weight: 300;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }}
     .emp-card-sub {{
-      font-size: 14px;
+      font-size: 12px;
       color: #334155;
       margin-bottom: 4px;
     }}
@@ -717,7 +717,7 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
 
     /* ទំហំអក្សរទូទៅ */
     .emp-stat-label {{
-      font-size: 14px;
+      font-size: 12px;
       font-weight: 500;
       margin-bottom: 4px;
       padding: 3px 3px;
@@ -728,7 +728,7 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
     }}
     .emp-stat-val,
     .emp-stat-rem {{
-      font-size: 14px;
+      font-size: 12px;
       font-weight: 600;
       color: #1e293b;
     }}
@@ -757,15 +757,15 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
     .emp-stat-box {{
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 4px 4px;
-      min-width: 155px;
-      flex: 1 1 140px;
+      border-radius: 6px;
+      padding: 3px 3px;
+      min-width: 110px;
+      flex: 1 1 120px;
     }}
 
     /* ទំហំអក្សរទូទៅ */
     .emp-stat-label {{
-      font-size: 14px;
+      font-size: 12px;
       font-weight: 700;
       margin-bottom: 4px;
       padding: 3px 3px;
@@ -774,7 +774,7 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
     }}
     .emp-stat-val,
     .emp-stat-rem {{
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 550;
       color: #1e293b;
     }}
