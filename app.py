@@ -37,7 +37,7 @@ st.markdown(
     .header-center-wrap {{
         text-align: center;
         margin-top: 6px;
-        margin-bottom: 16px;
+        margin-bottom: 10px;
         padding: 0 8px;
     }}
     .main-title {{
@@ -173,7 +173,7 @@ def render_login_lock_box():
                 st.rerun()
         return True
 
-    st.info("🔒 ចាប់ពីតារាងប្រចាំខែចុះក្រោមត្រូវបានចាក់សោ។ សូមបញ្ចូលគណនីដើម្បីបង្ហាញ។")
+    st.info("🔒 សូមបញ្ចូលគណនីដើម្បីបង្ហាញ។")
 
     expected_user, expected_pass = get_expected_credentials()
 
