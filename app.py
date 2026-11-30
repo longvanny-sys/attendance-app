@@ -678,7 +678,7 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
       padding: 3px 3px;
       margin: 6px 0 6px 0;
       background-color: #f8fafc;
-      max-width: 600px;
+      max-width: 500px;
       font-family: "Khmer OS Battambang", "Noto Sans Khmer", Arial, sans-serif;
       color: #0f172a;
     }}
@@ -690,12 +690,12 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
     .emp-card-sub {{
       font-size: 14px;
       color: #334155;
-      margin-bottom: 10px;
+      margin-bottom: 4px;
     }}
     .emp-card-stats {{
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 5px;
     }}
     .emp-stat-box {{
       border-radius: 4px;
@@ -723,7 +723,7 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
       padding: 3px 3px;
       border-radius: 3px;
       display: inline-block;
-      width: 160px;
+      width: 140px;
       height: 30px;
     }}
     .emp-stat-val,
