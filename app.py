@@ -678,7 +678,7 @@ def render_employee_leave_card(row_series: pd.Series, detected_cols: dict):
       padding: 14px 16px;
       margin: 10px 0 14px 0;
       background-color: #f8fafc;
-      max-width: 600px;
+      max-width: 550px;
       font-family: "Khmer OS Battambang", "Noto Sans Khmer", Arial, sans-serif;
       color: #0f172a;
     }}
