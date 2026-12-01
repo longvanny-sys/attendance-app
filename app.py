@@ -6,7 +6,6 @@ import streamlit as st
 
 st.set_page_config(page_title="បញ្ជីវត្តមានសរុបប្រចាំឆ្នាំ២០២៦", layout="wide")
 
-
 def get_base64_image(image_path: str):
     """អានឯកសាររូបភាព Logo ហើយបម្លែងជា Base64"""
     try:
@@ -14,7 +13,6 @@ def get_base64_image(image_path: str):
             return base64.b64encode(img_file.read()).decode("utf-8")
     except FileNotFoundError:
         return None
-
 
 # ប្តូរ "logo.png" ទៅជាឈ្មោះឯកសារ Logo របស់អ្នក (ឧទាហរណ៍ "nssf_logo.png")
 logo_base64 = get_base64_image("logo.png")
@@ -37,7 +35,7 @@ st.markdown(
     .header-center-wrap {{
         text-align: center;
         margin-top: 6px;
-        margin-bottom: 10px;
+        margin-bottom: 16px;
         padding: 0 8px;
     }}
     .main-title {{
@@ -173,7 +171,7 @@ def render_login_lock_box():
                 st.rerun()
         return True
 
-    st.info("🔒 សូមបញ្ចូលគណនីដើម្បីបង្ហាញ។")
+    st.info("🔒 សូមបញ្ចូលគណនី។")
 
     expected_user, expected_pass = get_expected_credentials()
 
@@ -1156,3 +1154,23 @@ else:
 
             with st.expander("មើលទិន្នន័យ Sheet សង្ខេបទាំងមូល"):
                 render_summary_overview_table(summary_df)
+import streamlit as st
+
+# --- ផ្ទាំងរក្សាសិទ្ធ (Copyright Footer) ---
+st.markdown("---")
+st.markdown(
+    """
+    <div style="
+        text-align: center;
+        font-family: 'Khmer OS Siemreap', 'Battambang', sans-serif;
+        font-size: 12px;
+        color: #1f4e78;
+        line-height: 1.8;
+        padding: 12px 0;
+    ">
+        © ២០២៦ <strong style="font-family: 'Khmer OS Siemreap', serif; color: #0b2e59;">រក្សាសិទ្ធិគ្រប់យ៉ាងដោយ ឡុង វណ្ណនី</strong>។
+        ហាមថតចម្លង ឬផ្សព្វផ្សាយបន្តដោយគ្មានការអនុញ្ញាតជាលាយលក្ខណ៍អក្សរ។ | All Rights Reserved by Long Vanny. Unauthorized reproduction or distribution without prior written permission is strictly prohibited.
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
